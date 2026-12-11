@@ -165,8 +165,11 @@ async fn fetch_snapshot(app: &App, session: &Session, minimum: u64) -> Result<Va
         {
             return Err(Error::unavailable("Invalid provider wallet ledger"));
         }
+        let lamports = values[3]["lamports"]
+            .as_u64()
+            .ok_or(Error::unavailable("Invalid provider wallet balance"))?;
         Some(
-            json!({"address":provider_wallet.to_string(),"owner":values[3]["owner"],"data":values[3]["data"][0],"slot":slot,"snapshotSlot":slot,"version":0}),
+            json!({"lamports":lamports.to_string(),"address":provider_wallet.to_string(),"owner":values[3]["owner"],"data":values[3]["data"][0],"slot":slot,"snapshotSlot":slot,"version":0}),
         )
     } else {
         None
